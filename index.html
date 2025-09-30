@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTPI Location Classifier</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <h1>CTPI Location Classifier</h1>
+    
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search Location...">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="classroom">Classrooms</button>
+            <button class="filter-btn" data-filter="workshop">Workshops</button>
+            <button class="filter-btn" data-filter="lab">Laboratories</button>
+            <button class="filter-btn" data-filter="admin">ADMIN</button>
+            <button class="filter-btn" data-filter="service">Services</button>
+            <button class="filter-btn" data-filter="sports">Sports</button>
+        </div>
+        <div class="view-toggle">
+            <button class="view-btn active" data-view="list">📋 List</button>
+            <button class="view-btn" data-view="map">🗺️ Map</button>
+        </div>
+        <div class="pagination-controls">
+            <button id="prev-page" disabled>Prev Page</button>
+            <span id="page-info">Page 1 to 6</span>
+            <button id="next-page">Next➡️</button>
+        </div>
+    </div>
+    
+    <!-- Vista de Lista -->
+    <div class="locations-container" id="locations-container">
+        <!-- Las locaciones se cargarán aquí con JavaScript -->
+    </div>
+    
+    <!-- Vista de Mapa -->
+    <div class="map-container" id="map-container" style="display: none;">
+        <div class="map-header">
+            <h2>Interactive Map CTPI</h2>
+            <div class="map-legend">
+                <div class="legend-item"><span class="color-dot classroom"></span> Classrooms</div>
+                <div class="legend-item"><span class="color-dot workshop"></span> Workshops</div>
+                <div class="legend-item"><span class="color-dot lab"></span> Laboratories</div>
+                <div class="legend-item"><span class="color-dot admin"></span> ADMIN</div>
+                <div class="legend-item"><span class="color-dot service"></span> Services</div>
+                <div class="legend-item"><span class="color-dot sports"></span> Sports</div>
+            </div>
+        </div>
+        
+        <div class="map-content">
+            <div class="map-image-container"> 
+                <!-- Imagen del mapa base (puedes reemplazar con tu propio mapa) -->
+                
+                <div class="map-base">
+                    <img id="mapImage" src="WhatsApp Image 2025-08-12 at 9.47.28 AM.jpeg" alt="Mapa base" class="map-background">
+                    <div id="coords"></div> <!-- Contenedor para mostrar las coordenadas -->
+                    <div class="map-grid">
+                        <!-- Los marcadores se generarán dinámicamente con JavaScript -->
+                    </div>
+                </div>
+            </div>
+            <div class="map-info-panel" id="map-info-panel">
+                <div class="info-default">
+                    
+                    <h3>Select a location on the map</h3>
+                    <p>Click on any number on the map to see the detailed information about the location.</p>
+                </div>
+            </div>
+        </div>
+        <div id="image-modal" class="image-modal">
+            <span id="close-modal" class="close-modal">&times;</span>
+            <img id="modal-img" class="modal-content" src="" alt="Imagen expandida">
+        </div>
+    </div>
+
+    <script src="js/locations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
